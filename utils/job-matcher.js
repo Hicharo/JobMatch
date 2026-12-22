@@ -235,7 +235,7 @@ const JobMatcher = {
     // LinkedIn job extractor
     extractLinkedInJob(element) {
         return {
-            id: 'li-' + (element.getAttribute('data-job-id') || element.getAttribute('data-occludable-job-id') || Date.now()),
+            id: 'li-' + (element.getAttribute('data-job-id') || element.getAttribute('data-occludable-job-id') || crypto.randomUUID()),
             title: (element.querySelector('.job-card-list__title, .job-card-container__link, a.job-card-list__title--link') || {}).textContent?.trim() || '',
             company: (element.querySelector('.job-card-container__primary-description, .job-card-container__company-name, .artdeco-entity-lockup__subtitle') || {}).textContent?.trim() || '',
             location: (element.querySelector('.job-card-container__metadata-item, .artdeco-entity-lockup__caption') || {}).textContent?.trim() || '',
@@ -248,7 +248,7 @@ const JobMatcher = {
     // Indeed job extractor
     extractIndeedJob(element) {
         return {
-            id: 'in-' + (element.getAttribute('data-jk') || element.id || Date.now()),
+            id: 'in-' + (element.getAttribute('data-jk') || element.id || crypto.randomUUID()),
             title: (element.querySelector('.jobTitle, h2.jobTitle a, [data-testid="jobTitle"]') || {}).textContent?.trim() || '',
             company: (element.querySelector('.companyName, [data-testid="company-name"]') || {}).textContent?.trim() || '',
             location: (element.querySelector('.companyLocation, [data-testid="text-location"]') || {}).textContent?.trim() || '',
@@ -262,7 +262,7 @@ const JobMatcher = {
     // Glassdoor job extractor
     extractGlassdoorJob(element) {
         return {
-            id: 'gd-' + (element.getAttribute('data-id') || Date.now()),
+            id: 'gd-' + (element.getAttribute('data-id') || crypto.randomUUID()),
             title: (element.querySelector('[data-test="job-title"], .jobTitle') || {}).textContent?.trim() || '',
             company: (element.querySelector('[data-test="emp-name"], .jobEmpolyerName') || {}).textContent?.trim() || '',
             location: (element.querySelector('[data-test="emp-location"], .loc') || {}).textContent?.trim() || '',
