@@ -75,6 +75,7 @@
       ],
       "js": [
         "utils/storage.js",
+        "utils/job-matcher.js",
         "content/autofill.js",
         "content/content.js"
       ],
