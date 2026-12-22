@@ -58,7 +58,7 @@ const JobMatcher = {
 
         let matched = 0;
         for (const skill of userSkills) {
-            const regex = new RegExp(`\\b${skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+            const regex = new RegExp(`(?<!\\w)${skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\w)`, 'i');
             if (regex.test(jobText)) {
                 matched++;
             }
@@ -196,7 +196,7 @@ const JobMatcher = {
     getMatchedSkills(jobData, profile) {
         const jobText = (jobData.title + ' ' + jobData.description + ' ' + (jobData.requirements || '')).toLowerCase();
         return (profile.skills || []).filter(skill => {
-            const regex = new RegExp(`\\b${skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+            const regex = new RegExp(`(?<!\\w)${skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\w)`, 'i');
             return regex.test(jobText);
         });
     },

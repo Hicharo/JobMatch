@@ -238,7 +238,7 @@ const CVParser = {
 
         for (const skill of this.SKILL_DATABASE) {
             // Match whole words/phrases
-            const regex = new RegExp(`\\b${skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+            const regex = new RegExp(`(?<!\\w)${skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\w)`, 'i');
             if (regex.test(lowerText)) {
                 // Normalize skill name (capitalize first letter)
                 const normalized = skill.split(' ').map(w =>
