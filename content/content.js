@@ -89,10 +89,9 @@
             e.preventDefault();
             e.stopPropagation();
 
+            const btn = e.currentTarget;
             jobData.matchScore = result.score;
             await StorageManager.saveJob(jobData);
-
-            const btn = e.currentTarget;
             btn.innerHTML = '✓';
             btn.classList.add('jm-saved');
             btn.title = 'Saved!';
